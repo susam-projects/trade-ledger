@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "main": "src/index.ts",
   "scripts": {
-    "ledger": "tsx src/index.ts",
+    "ledger": "tsx --no-cache src/index.ts",    
     "test": "echo \"Error: no test specified\" && exit 1",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run typecheck && npm run ledger"
   },
   "license": "MIT",
   "devDependencies": {
