@@ -1,7 +1,7 @@
 type Broker = "A" | "B" | "C";
 type Currency = "USD" | "EUR" | "PLN" | "CHF" | "GBP";
 
-type SourceRow = {
+export type SourceRow = {
   sourceFile: string;
   sourceRow: number;
   raw: string;
@@ -11,6 +11,7 @@ export type BrokerFile = { path: string; contents: string };
 
 export type ParsedTrade = SourceRow & {
   broker: Broker;
+  // UTC when the source date is valid, otherwise undefined for validation.
   executedAt?: string;
   ticker?: string;
   side?: string;
@@ -65,5 +66,6 @@ export type Anomaly = SourceRow & {
     | "sell_exceeds_holdings";
 };
 
+export type ParseResult = { trades: ParsedTrade[]; anomalies: Anomaly[] };
 export type Reports = { ledger: LedgerTrade[]; pnl: PnlRow[]; anomalies: Anomaly[] };
 export type ReportSummary = { path: string; rowCount: number };

@@ -4,25 +4,22 @@ import {
   enrichWithFx,
   loadFxRates,
   normalizeAndValidate,
-  parseBrokerA,
-  parseBrokerB,
-  parseBrokerC,
   prepareReports,
-  readBrokerFile,
   sortTrades,
 } from "./stages";
+import { parseBrokerA, parseBrokerB, parseBrokerC, readBrokerFile } from "./parsers";
 import type { ReportSummary } from "./types";
 
 type LedgerPaths = { inputDir: string; outDir: string };
 
 export async function runLedger({ inputDir, outDir }: LedgerPaths): Promise<ReportSummary[]> {
-  const parsedTrades = [
-    ...parseBrokerA(readBrokerFile(inputDir, "broker_a.csv")),
-    ...parseBrokerB(readBrokerFile(inputDir, "broker_b.csv")),
-    ...parseBrokerC(readBrokerFile(inputDir, "broker_c.json")),
+  const parsed = [
+    parseBrokerA(readBrokerFile(inputDir, "broker_a.csv")),
+    parseBrokerB(readBrokerFile(inputDir, "broker_b.csv")),
+    parseBrokerC(readBrokerFile(inputDir, "broker_c.json")),
   ];
 
-  const validated = normalizeAndValidate(parsedTrades);
+  const validated = normalizeAndValidate(parsed.flatMap(({ trades }) => trades));
   const deduplicated = deduplicate(validated.trades);
   const sortedTrades = sortTrades(deduplicated.trades);
   const rates = await loadFxRates(sortedTrades);
@@ -32,6 +29,11 @@ export async function runLedger({ inputDir, outDir }: LedgerPaths): Promise<Repo
   return prepareReports(outDir, {
     ledger,
     pnl,
-    anomalies: [...validated.anomalies, ...deduplicated.anomalies, ...pnlAnomalies],
+    anomalies: [
+      ...parsed.flatMap(({ anomalies }) => anomalies),
+      ...validated.anomalies,
+      ...deduplicated.anomalies,
+      ...pnlAnomalies,
+    ],
   });
 }

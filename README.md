@@ -1,6 +1,6 @@
 # Multi-broker trade ledger
 
-Use Node.js 24 (see `.nvmrc`) and run these commands from the repository root.
+Use Node.js 24 (see `.nvmrc`) and extract the task's `data/` into the repository root.
 
 ```sh
 npm ci

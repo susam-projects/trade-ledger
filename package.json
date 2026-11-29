@@ -3,15 +3,20 @@
   "version": "1.0.0",
   "main": "src/index.ts",
   "scripts": {
-    "ledger": "tsx --no-cache src/index.ts",    
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "ledger": "tsx --no-cache src/index.ts",
+    "test": "tsx --no-cache --test",
     "typecheck": "tsc --noEmit",
     "dev": "npm run typecheck && npm run ledger"
   },
   "license": "MIT",
   "devDependencies": {
+    "@types/luxon": "^3.7.6",
     "@types/node": "^20.19.43",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "luxon": "^3.7.2"
   }
 }

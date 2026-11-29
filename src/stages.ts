@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import type {
   Anomaly,
-  BrokerFile,
   FxRates,
   LedgerTrade,
   ParsedTrade,
@@ -13,23 +12,7 @@ import type {
 
 type TradeResult = { trades: readonly Trade[]; anomalies: Anomaly[] };
 
-// Stub stages use empty data until file I/O and the ledger rules are implemented.
-export function readBrokerFile(inputDir: string, sourceFile: string): BrokerFile {
-  return { path: join(inputDir, sourceFile), contents: "" };
-}
-
-export function parseBrokerA(_file: BrokerFile): ParsedTrade[] {
-  return [];
-}
-
-export function parseBrokerB(_file: BrokerFile): ParsedTrade[] {
-  return [];
-}
-
-export function parseBrokerC(_file: BrokerFile): ParsedTrade[] {
-  return [];
-}
-
+// Stub stages use empty data until the ledger rules are implemented.
 export function normalizeAndValidate(_parsedTrades: readonly ParsedTrade[]): TradeResult {
   return { trades: [], anomalies: [] };
 }
