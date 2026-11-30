@@ -19,8 +19,9 @@ The CLI reads, parses, validates, deduplicates, sorts, and converts trades from 
 
 ## Next steps
 
+- Review the code for readability and simplify dense sections, starting with the FX loader.
 - Cache historical FX rates on disk for repeat runs.
 
 ## Time spent
 
-Time spent has not been recorded yet.
+Approximately 3.5 hours.
