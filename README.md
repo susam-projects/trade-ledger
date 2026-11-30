@@ -7,4 +7,4 @@ npm ci
 npm run ledger
 ```
 
-The scaffold uses `data/` and `output/` and prints report paths without writing CSVs.
+The CLI reads `data/` and writes `ledger.csv`, `pnl.csv`, and `anomalies.csv` to `output/`.

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
     "decimal.js": "^10.6.0",
     "luxon": "^3.7.2"
   }

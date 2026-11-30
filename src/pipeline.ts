@@ -1,10 +1,10 @@
 import { deduplicate } from "./deduplication/deduplicate";
 import { enrichWithFx } from "./fx/enrich-with-fx";
 import { loadFxRates } from "./fx/load-fx-rates";
-import { calculatePnl } from "./pnl/calculate-pnl";
-import { sortTrades } from "./sorting/sort-trades";
-import { prepareReports } from "./stages";
 import { parseBrokerA, parseBrokerB, parseBrokerC, readBrokerFile } from "./parsing";
+import { calculatePnl } from "./pnl/calculate-pnl";
+import { writeReports } from "./reporting/write-reports";
+import { sortTrades } from "./sorting/sort-trades";
 import type { ReportSummary } from "./types";
 import { normalizeAndValidate } from "./validation/validation";
 
@@ -24,7 +24,7 @@ export async function runLedger({ inputDir, outDir }: LedgerPaths): Promise<Repo
   const ledger = enrichWithFx(sortedTrades, rates);
   const { pnl, anomalies: pnlAnomalies } = calculatePnl(ledger);
 
-  return prepareReports(outDir, {
+  return writeReports(outDir, {
     ledger,
     pnl,
     anomalies: [
