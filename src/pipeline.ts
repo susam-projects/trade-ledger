@@ -1,6 +1,6 @@
+import { deduplicate } from "./deduplication/deduplicate";
 import {
   calculatePnl,
-  deduplicate,
   enrichWithFx,
   loadFxRates,
   prepareReports,

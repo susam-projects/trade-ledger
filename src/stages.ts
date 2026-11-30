@@ -7,14 +7,9 @@ import type {
   Reports,
   ReportSummary,
   Trade,
-  TradeResult,
 } from "./types";
 
 // Stub stages use empty data until the ledger rules are implemented.
-export function deduplicate(trades: readonly Trade[]): TradeResult {
-  return { trades, anomalies: [] };
-}
-
 export function sortTrades(trades: readonly Trade[]): readonly Trade[] {
   return trades;
 }
