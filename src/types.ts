@@ -41,12 +41,12 @@ export type Trade = SourceRow & {
   fee: Decimal;
 };
 
-export type FxRates = ReadonlyMap<string, ReadonlyMap<Currency, string>>;
+export type FxRates = ReadonlyMap<string, ReadonlyMap<Currency, Decimal>>;
 
 export type LedgerTrade = Trade & {
-  priceUsd: string;
-  feeUsd: string;
-  fxRate: string;
+  priceUsd: Decimal;
+  feeUsd: Decimal;
+  fxRate: Decimal;
   fxDate: string;
 };
 

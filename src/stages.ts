@@ -1,23 +1,13 @@
 import { join } from "node:path";
 import type {
   Anomaly,
-  FxRates,
   LedgerTrade,
   PnlRow,
   Reports,
   ReportSummary,
-  Trade,
 } from "./types";
 
 // Stub stages use empty data until the ledger rules are implemented.
-export async function loadFxRates(_trades: readonly Trade[]): Promise<FxRates> {
-  return new Map();
-}
-
-export function enrichWithFx(_trades: readonly Trade[], _rates: FxRates): LedgerTrade[] {
-  return [];
-}
-
 export function calculatePnl(_ledger: readonly LedgerTrade[]): { pnl: PnlRow[]; anomalies: Anomaly[] } {
   return { pnl: [], anomalies: [] };
 }
