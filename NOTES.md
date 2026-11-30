@@ -2,7 +2,7 @@
 
 ## Current state
 
-The CLI reads, parses, validates, deduplicates, sorts, and converts trades from all three broker exports to USD. FIFO and CSV writing are still placeholders. The CLI uses `data/` and `output/` directly and prints report paths and row counts. Run `npm test` for tests and `npm run typecheck` for TypeScript checks.
+The CLI reads, parses, validates, deduplicates, sorts, and converts trades from all three broker exports to USD. It calculates FIFO realized P&L across brokers. The CLI uses `data/` and `output/` directly and prints report paths and row counts. CSV writing is still a placeholder. Run `npm test` for tests and `npm run typecheck` for TypeScript checks.
 
 ## Input observations and assumptions
 
@@ -14,11 +14,12 @@ The CLI reads, parses, validates, deduplicates, sorts, and converts trades from 
 - Keep the first valid record in source order when duplicates are found. The one-second window is inclusive and compares against kept records only. Deduplicate before sorting the ledger for FIFO.
 - Sort by the whole UTC second shown in the ledger and use plain string order for `trade_id` within each second. Keep milliseconds internally for deduplication.
 - Fetch one EUR-based range from Frankfurter v1 for non-USD trades with a seven-day lookback. Compute USD cross-rates from the EUR quotes and use the latest rate available on or before each trade's UTC date. Unavailable rates stop the run because the task defines no FX anomaly reason.
+- Keep oversells in the ledger and count the full sold quantity and fee. Match only the available lots and carry no short position. Realized P&L deducts fees from every trade of the ticker, including open buy lots and oversells.
 
 ## Next steps
 
 1. Implement `--input` and `--out`.
-2. Implement FIFO and test partial lot matches, oversells, and fees. Write the three CSVs and commit the outputs generated from the supplied data.
+2. Write the three CSVs with the required formatting and commit the outputs generated from the supplied data.
 
 ## Time spent
 

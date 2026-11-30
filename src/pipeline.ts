@@ -1,8 +1,9 @@
 import { deduplicate } from "./deduplication/deduplicate";
 import { enrichWithFx } from "./fx/enrich-with-fx";
 import { loadFxRates } from "./fx/load-fx-rates";
+import { calculatePnl } from "./pnl/calculate-pnl";
 import { sortTrades } from "./sorting/sort-trades";
-import { calculatePnl, prepareReports } from "./stages";
+import { prepareReports } from "./stages";
 import { parseBrokerA, parseBrokerB, parseBrokerC, readBrokerFile } from "./parsing";
 import type { ReportSummary } from "./types";
 import { normalizeAndValidate } from "./validation/validation";

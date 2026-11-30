@@ -1,16 +1,5 @@
 import { join } from "node:path";
-import type {
-  Anomaly,
-  LedgerTrade,
-  PnlRow,
-  Reports,
-  ReportSummary,
-} from "./types";
-
-// Stub stages use empty data until the ledger rules are implemented.
-export function calculatePnl(_ledger: readonly LedgerTrade[]): { pnl: PnlRow[]; anomalies: Anomaly[] } {
-  return { pnl: [], anomalies: [] };
-}
+import type { Reports, ReportSummary } from "./types";
 
 export function prepareReports(outDir: string, { ledger, pnl, anomalies }: Reports): ReportSummary[] {
   return [

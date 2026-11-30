@@ -54,11 +54,11 @@ export type PnlRow = {
   ticker: string;
   buys: number;
   sells: number;
-  quantityBought: string;
-  quantitySold: string;
-  realizedPnlUsd: string;
-  feesUsd: string;
-  openQuantity: string;
+  quantityBought: Decimal;
+  quantitySold: Decimal;
+  realizedPnlUsd: Decimal;
+  feesUsd: Decimal;
+  openQuantity: Decimal;
 };
 
 export type Anomaly = SourceRow & {
