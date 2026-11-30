@@ -2,7 +2,9 @@
 
 ## Current state
 
-Implementation-complete, verification-incomplete: all requested stages and reports are implemented, but the implementation and AI-generated tests still need systematic review against the specification.
+The CLI implements all requested stages and produces all three reports. I used AI extensively to generate both the implementation and the tests.
+
+My manual checks consisted of inspecting intermediate results at selected stages using the supplied data. A systematic review of the implementation and tests against the specification is still pending.
 
 ## Input assumptions
 
