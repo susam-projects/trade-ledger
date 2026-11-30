@@ -3,20 +3,14 @@ import type {
   Anomaly,
   FxRates,
   LedgerTrade,
-  ParsedTrade,
   PnlRow,
   Reports,
   ReportSummary,
   Trade,
+  TradeResult,
 } from "./types";
 
-type TradeResult = { trades: readonly Trade[]; anomalies: Anomaly[] };
-
 // Stub stages use empty data until the ledger rules are implemented.
-export function normalizeAndValidate(_parsedTrades: readonly ParsedTrade[]): TradeResult {
-  return { trades: [], anomalies: [] };
-}
-
 export function deduplicate(trades: readonly Trade[]): TradeResult {
   return { trades, anomalies: [] };
 }

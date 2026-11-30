@@ -1,5 +1,13 @@
+import type { Decimal } from "decimal.js";
+
 type Broker = "A" | "B" | "C";
-type Currency = "USD" | "EUR" | "PLN" | "CHF" | "GBP";
+export const SUPPORTED_CURRENCIES = ["USD", "EUR", "PLN", "CHF", "GBP"] as const;
+export type Currency = (typeof SUPPORTED_CURRENCIES)[number];
+
+export enum Side {
+  BUY = "BUY",
+  SELL = "SELL",
+}
 
 export type SourceRow = {
   sourceFile: string;
@@ -26,11 +34,11 @@ export type Trade = SourceRow & {
   broker: Broker;
   executedAtUtc: string;
   ticker: string;
-  side: "BUY" | "SELL";
-  quantity: string;
-  price: string;
+  side: Side;
+  quantity: Decimal;
+  price: Decimal;
   currency: Currency;
-  fee: string;
+  fee: Decimal;
 };
 
 export type FxRates = ReadonlyMap<string, ReadonlyMap<Currency, string>>;
@@ -67,5 +75,6 @@ export type Anomaly = SourceRow & {
 };
 
 export type ParseResult = { trades: ParsedTrade[]; anomalies: Anomaly[] };
+export type TradeResult = { trades: readonly Trade[]; anomalies: Anomaly[] };
 export type Reports = { ledger: LedgerTrade[]; pnl: PnlRow[]; anomalies: Anomaly[] };
 export type ReportSummary = { path: string; rowCount: number };

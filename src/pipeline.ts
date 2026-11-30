@@ -3,12 +3,12 @@ import {
   deduplicate,
   enrichWithFx,
   loadFxRates,
-  normalizeAndValidate,
   prepareReports,
   sortTrades,
 } from "./stages";
 import { parseBrokerA, parseBrokerB, parseBrokerC, readBrokerFile } from "./parsers";
 import type { ReportSummary } from "./types";
+import { normalizeAndValidate } from "./validation/validation";
 
 type LedgerPaths = { inputDir: string; outDir: string };
 
