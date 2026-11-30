@@ -1,5 +1,9 @@
 # Notes
 
+## Current state
+
+Implementation-complete, verification-incomplete: all requested stages and reports are implemented, but the implementation and AI-generated tests still need systematic review against the specification.
+
 ## Input assumptions
 
 - Input files are UTF-8. Each CSV record occupies one physical line.
@@ -15,7 +19,8 @@
 
 ## Next steps
 
-- Review and simplify the code, starting with the FX loader.
+- Review the implementation and AI-generated tests against the specification, add missing edge cases, and independently verify the generated reports.
+- Simplify dense code, starting with the FX loader.
 - Preserve exact numeric literals from broker C JSON.
 - Cache historical FX rates locally.
 
