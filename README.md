@@ -4,7 +4,7 @@ Use Node.js 24 (see `.nvmrc`) and extract the task's `data/` into the repository
 
 ```sh
 npm ci
-npm run ledger
+npm run ledger -- --input data/ --out output/
 ```
 
-The CLI reads `data/` and writes `ledger.csv`, `pnl.csv`, and `anomalies.csv` to `output/`.
+The default paths are `data/` and `output/`. Use `npm run ledger -- --help` for options.

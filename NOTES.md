@@ -2,7 +2,7 @@
 
 ## Current state
 
-The CLI reads, parses, validates, deduplicates, sorts, and converts trades from all three broker exports to USD. It calculates FIFO realized P&L across brokers and writes the three CSV reports. The CLI uses `data/` and `output/` directly and prints report paths and row counts. Run `npm test` for tests and `npm run typecheck` for TypeScript checks.
+The CLI reads, parses, validates, deduplicates, sorts, and converts trades from all three broker exports to USD. It calculates FIFO realized P&L across brokers and writes the three CSV reports. `--input` and `--out` default to `data/` and `output/`. The CLI prints report paths and row counts. Run `npm test` for tests and `npm run typecheck` for TypeScript checks.
 
 ## Input observations and assumptions
 
@@ -19,8 +19,7 @@ The CLI reads, parses, validates, deduplicates, sorts, and converts trades from 
 
 ## Next steps
 
-1. Implement `--input` and `--out`.
-2. Commit the reports generated from the supplied data.
+- Cache historical FX rates on disk for repeat runs.
 
 ## Time spent
 

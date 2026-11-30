@@ -1,7 +1,25 @@
+import { CLI_USAGE, parseCliArgs } from "./cli/parse-cli-args";
+import type { CliArgs } from "./cli/parse-cli-args";
 import { runLedger } from "./pipeline";
 
 async function main(): Promise<void> {
-  const reports = await runLedger({ inputDir: "data", outDir: "output" });
+  let args: CliArgs;
+  try {
+    args = parseCliArgs(process.argv.slice(2));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    console.error(CLI_USAGE);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (args.help) {
+    console.log(CLI_USAGE);
+    return;
+  }
+
+  const { inputDir, outDir } = args;
+  const reports = await runLedger({ inputDir, outDir });
 
   console.log("Trade ledger reports written");
   for (const report of reports) {
