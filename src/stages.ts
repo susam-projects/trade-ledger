@@ -10,10 +10,6 @@ import type {
 } from "./types";
 
 // Stub stages use empty data until the ledger rules are implemented.
-export function sortTrades(trades: readonly Trade[]): readonly Trade[] {
-  return trades;
-}
-
 export async function loadFxRates(_trades: readonly Trade[]): Promise<FxRates> {
   return new Map();
 }

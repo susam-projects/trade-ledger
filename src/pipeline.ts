@@ -1,10 +1,10 @@
 import { deduplicate } from "./deduplication/deduplicate";
+import { sortTrades } from "./sorting/sort-trades";
 import {
   calculatePnl,
   enrichWithFx,
   loadFxRates,
   prepareReports,
-  sortTrades,
 } from "./stages";
 import { parseBrokerA, parseBrokerB, parseBrokerC, readBrokerFile } from "./parsers";
 import type { ReportSummary } from "./types";
