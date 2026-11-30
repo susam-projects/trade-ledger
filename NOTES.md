@@ -1,12 +1,17 @@
 # Notes
 
-## Assumptions
+## Input assumptions
 
-- CSV records occupy one physical line. Broken CSV structure is reported as `unparseable_number`.
-- Broker A has a UTF-8 BOM. Broker B groups thousands with spaces. Broker C's `raw` is compact JSON of the fill.
-- Keep the first duplicate in source order. Report the first failed validation check per row.
-- Fetch FX with a seven-day lookback. A missing rate stops the run.
-- Round monetary P&L columns to cents. Keep quantities at full precision.
+- Input files are UTF-8. Each CSV record occupies one physical line.
+- A missing fee means zero. Negative fees are allowed.
+
+## Decisions
+
+- Keep physical CSV line numbers when skipping blank lines. Report malformed CSV rows as `unparseable_number` because the task defines no separate reason for them.
+- Keep the first valid trade in source order and check the inclusive one-second window against kept trades only. Deduplication uses milliseconds. Ledger order and FIFO use whole UTC seconds, then `trade_id`.
+- Fetch EUR-based quotes for USD and the required currencies (CHF, GBP, PLN) in one Frankfurter request with a seven-day lookback. Convert to USD using the latest rate on or before the trade's UTC date. Stop if no rate is available.
+- Keep oversells in the ledger and flag them as `sell_exceeds_holdings`. Count the full sale and fee, but match only available lots. Realized P&L deducts all fees, including fees on open buys.
+- Round converted amounts and monetary P&L half-up when writing the reports. Keep quantities and original amounts at their available precision.
 
 ## Next steps
 
